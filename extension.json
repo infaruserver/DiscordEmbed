@@ -1,8 +1,8 @@
 {
   "name": "DiscordEmbed",
-  "url": "https://github.com/FOSS-Wiki/DiscordEmbed",
-  "author": ["Atmois", "Eric Gardner", "Daniel Erenrich", "Arlo Breault", "GergesShamon", "Neriah", "Umherirrender"],
-  "description": "Gives article links custom Discord embeds",
+  "url": "https://github.com/infaruserver/DiscordEmbed",
+  "author": ["Ihrs"],
+  "description": "Modified version of https://github.com/FOSS-Wiki/DiscordEmbed",
   "license-name": "GPL-2.0-or-later",
   "requires": {
     "MediaWiki": ">= 1.46.0"
