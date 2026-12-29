@@ -119,15 +119,15 @@ class DiscordEmbed extends SimpleHandler
             $thumbnail = $this->fetchThumbnailUrl($page);
         }
 
-        $text = [ 'type' => 10, 'content' => "## [**$markdownTitle**]($markdownUrl)\n\n$description" ];
+        $text =  [ 'type' => 10, 'content' => "## [**$markdownTitle**]($markdownUrl)\n\n$description" ];
         if ($thumbnail !== null) {
-            $components = [ [
-                'type' => 9,
-                'components' => [ $text ],
-                'accessory' => [ 'type' => 11, 'media' => [ 'url' => $thumbnail ] ],
-            ] ];
+            $components = [
+                [ 'type' => 10, 'content' => "-# $sitename" ],
+                $text,
+                [ 'type' => 12, 'items' => [[ 'media' => [ 'url' => $thumbnail ]] ] ]
+            ];
         } else {
-            $components = [ $text ];
+            $components = [ [ 'type' => 10, 'content' => "-# $sitename" ], $text ];
         }
 
         // Done after to append the link to the bottom
@@ -138,10 +138,19 @@ class DiscordEmbed extends SimpleHandler
                 'type' => 10,
                 'content' => "-# [$sitename Discord Server]($discordUrl)",
             ];
+        } else {
+            $components[] = [
+                'type' => 9, 'divider' => true, 'spacing' => 1,
+                'components' => [
+                        [ 'type' => 10, 'content' => "### Infarupedia\n-# Infarupedia documents the history, characters, nations, and events of the Infaru Vintage Story roleplay server."] ],
+                'accessory' => [
+                        'type' => 11, 'media' => [ 'url' => 'https://wiki.infaru.gay/resources/assets/iconwiki_padded.png' ],
+                        ]
+                ];
         }
 
         $response = $this->getResponseFactory()->createJson(
-            [ 'component' => [ 'type' => 17, 'components' => $components ] ]
+            [ 'component' => [ 'type' => 17, 'accent_color' => 3371809, 'components' => $components ] ]
         );
         $response->setHeader('Cache-Control', 'public, s-maxage=3600, max-age=300');
         return $response;
